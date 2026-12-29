@@ -1,11 +1,13 @@
 package com.mosques.firstApplication.controller;
 
 import com.mosques.firstApplication.dto.MosqueResponse;
+import com.mosques.firstApplication.dto.MosqueRouteResponse;
 import com.mosques.firstApplication.service.MosqueCacheService;
-
+import com.mosques.firstApplication.service.MosqueRouteService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-
+import com.mosques.firstApplication.dto.MosqueRouteRequest;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,9 +20,10 @@ import java.util.List;
 public class MosqueController {
 
     private final MosqueCacheService mosqueCacheService;
-
-    public MosqueController(MosqueCacheService mosqueCacheService) {
+    private final MosqueRouteService mosqueRouteService;
+    public MosqueController(MosqueCacheService mosqueCacheService, MosqueRouteService mosqueRouteService) {
         this.mosqueCacheService = mosqueCacheService;
+        this.mosqueRouteService = mosqueRouteService;
     }
 
     @GetMapping("/nearby")
@@ -45,5 +48,15 @@ public class MosqueController {
                 longitude,
                 radius
         );
+
+
+
     }
+    @PostMapping("/route")
+    public MosqueRouteResponse getRoute(
+            @Valid @RequestBody MosqueRouteRequest request
+    ) {
+        return mosqueRouteService.calculateRoute(request);
+    }
+
 }
